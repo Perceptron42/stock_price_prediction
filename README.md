@@ -84,11 +84,37 @@ pip install xgboost lightgbm catboost
 pip install scikit-learn matplotlib seaborn
 ```
 
-### 2. Download Data
+### 2. Docker Deployment
+
+The application works best when run as a full-stack Dockerized application using Docker Compose. This automatically builds and starts both the backend API and the frontend dashboard.
+
+```bash
+# Build and run the application
+docker-compose up --build
+```
+
+#### Accessing the Application
+
+Once the containers are running (you will see logs indicating the server started), open your web browser and navigate to:
+
+- **Frontend Dashboard**: http://localhost:3000
+  - This is the main interface where you can view predictions, charts, and trigger data updates.
+- **Backend API Documentation**: http://localhost:8000/docs
+  - Interactive Swagger UI to test API endpoints directly.
+
+> **Note**: If port 3000 or 8000 is already in use on your machine, you may need to modify the port mapping in `docker-compose.yml`.
+
+### 3. Download Data (Manual / Docker)
+
+You can trigger data download from the dashboard UI or manually:
 
 ```bash
 # Download OHLCV data for SPY, VIX, TLT, DXY, GLD (2015-present)
-python download_data.py
+# If running locally:
+python -m app.core.download_data
+
+# If running via API:
+curl -X POST http://localhost:8000/data/refresh
 ```
 
 See [download_data.md](download_data.md) for details.
